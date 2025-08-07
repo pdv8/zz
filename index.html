@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜘蛛体育 - 足球篮球比分直播</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Inter 字体 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom, #111827, #1F2937);
+            color: #E5E7EB;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-glow {
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-glow::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #a855f7, #6366f1, #a855f7);
+            background-size: 400%;
+            border-radius: 1rem;
+            opacity: 0.5;
+            filter: blur(10px);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-glow:hover::before {
+            opacity: 1;
+            animation: glowing 8s linear infinite;
+        }
+
+        @keyframes glowing {
+            0% {
+                background-position: 0 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0 50%;
+            }
+        }
+
+        /* 自定义滚动条样式 */
+        .scrolling-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scrolling-container::-webkit-scrollbar-track {
+            background: #1F2937;
+            border-radius: 10px;
+        }
+
+        .scrolling-container::-webkit-scrollbar-thumb {
+            background: #4B5563;
+            border-radius: 10px;
+        }
+
+        .scrolling-container::-webkit-scrollbar-thumb:hover {
+            background: #6B7280;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- 头部介绍区 -->
+    <header class="py-16 md:py-24 text-center">
+        <div class="container">
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <!-- App Icon -->
+                <img src="assets/492x0w.webp" alt="蜘蛛体育应用图标"
+                    class="w-24 h-24 md:w-32 md:h-32 rounded-3xl shadow-2xl transition-transform duration-500 hover:scale-110">
+
+                <!-- App Title -->
+                <h1 id="app-title"
+                    class="text-4xl sm:text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500 animate-fade-in-up">
+                    蜘蛛体育
+                </h1>
+                <p id="app-slogan"
+                    class="text-lg md:text-xl font-medium text-gray-400 max-w-2xl px-4 animate-fade-in-up-delay">
+                    足球篮球比分直播，实时数据，专业分析，一网打尽！
+                </p>
+                <div class="mt-8 pt-8">
+                    <a href="https://apps.apple.com/cn/app/%E8%9C%98%E8%9B%9B%E4%BD%93%E8%82%B2-%E8%B6%B3%E7%90%83%E7%AF%AE%E7%90%83%E6%AF%94%E5%88%86%E7%9B%B4%E6%92%AD/id6478542944"
+                        class="px-8 py-4 text-lg font-bold rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                        立即下载
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 应用简介与功能区 -->
+    <main class="py-16 md:py-24">
+        <div class="container px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white fade-in">
+                应用简介
+            </h2>
+            <p class="text-md md:text-lg text-gray-300 text-center max-w-4xl mx-auto mb-16 leading-relaxed fade-in">
+                蜘蛛体育是一款专为体育爱好者打造的综合性应用，涵盖足球、篮球等多种热门赛事。我们致力于提供最及时、最准确的赛事信息，从实时比分、精彩直播到深度数据分析，再到热闹的社区互动，让您无论身在何处，都能随时随地掌握赛场动态，感受激情与乐趣。
+            </p>
+
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white fade-in">
+                核心功能
+            </h2>
+
+            <!-- 功能卡片列表 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 功能 1 -->
+                <div
+                    class="bg-gray-800 p-8 rounded-xl shadow-xl transform transition-transform duration-300 hover:scale-105 card-glow fade-in">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="bg-purple-600 p-3 rounded-full text-white">
+                            <!-- SVG Icon for Live Scores -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">即时比分</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        提供全球各大足球和篮球赛事的实时比分更新，让您不错过任何一个精彩进球或得分。
+                    </p>
+                </div>
+
+                <!-- 功能 2 -->
+                <div
+                    class="bg-gray-800 p-8 rounded-xl shadow-xl transform transition-transform duration-300 hover:scale-105 card-glow fade-in">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="bg-indigo-600 p-3 rounded-full text-white">
+                            <!-- SVG Icon for Live Broadcast -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">高清直播</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        精选热门赛事提供高清流畅的视频直播，身临其境感受赛场氛围。
+                    </p>
+                </div>
+
+                <!-- 功能 3 -->
+                <div
+                    class="bg-gray-800 p-8 rounded-xl shadow-xl transform transition-transform duration-300 hover:scale-105 card-glow fade-in">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="bg-purple-600 p-3 rounded-full text-white">
+                            <!-- SVG Icon for Data Analysis -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M7 12l2-2 2 2 2-2 2 2m-6-4h.01M17 16h.01M16 12h.01M5 12h.01M12 10v4l3-3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">数据分析</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        提供全面的比赛数据、球队资料、球员信息和专业数据模型，助您成为赛场分析专家。
+                    </p>
+                </div>
+
+                <!-- 功能 4 -->
+                <div
+                    class="bg-gray-800 p-8 rounded-xl shadow-xl transform transition-transform duration-300 hover:scale-105 card-glow fade-in">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="bg-indigo-600 p-3 rounded-full text-white">
+                            <!-- SVG Icon for Community -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2a3 3 0 00-5.356-1.857M9 20v-2a3 3 0 015.356-1.857M9 20H1V6a2 2 0 012-2h3.28a2 2 0 01.777.262l4.108 2.378a1 1 0 001.14-.144l4.108-2.378A2 2 0 0121 6v14a2 2 0 01-2 2H9a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">社区互动</h3>
+                    </div>
+                    <p class="text-gray-400">
+                        汇聚众多资深球迷，分享观点、交流心得，共同为喜爱的球队呐喊助威。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 截图展示区 -->
+    <section class="py-16 md:py-24">
+        <div class="container px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white fade-in">
+                应用截图
+            </h2>
+            <div class="scrolling-container flex space-x-6 overflow-x-auto pb-6">
+                <!-- Screenshot 1 -->
+                <div
+                    class="flex-none w-64 md:w-80 rounded-xl shadow-2xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/screen1460x0w.webp"
+                        onerror="this.src='https://placehold.co/392x696/E0E0E0/333333?text=App+Screenshot'" alt="应用截图1"
+                        class="rounded-xl object-cover">
+                </div>
+                <!-- Screenshot 2 -->
+                <div
+                    class="flex-none w-64 md:w-80 rounded-xl shadow-2xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/screen2460x0w.webp"
+                        onerror="this.src='https://placehold.co/392x696/E0E0E0/333333?text=App+Screenshot'" alt="应用截图2"
+                        class="rounded-xl object-cover">
+                </div>
+                <!-- Screenshot 3 -->
+                <div
+                    class="flex-none w-64 md:w-80 rounded-xl shadow-2xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/screen3460x0w.webp"
+                        onerror="this.src='https://placehold.co/392x696/E0E0E0/333333?text=App+Screenshot'" alt="应用截图3"
+                        class="rounded-xl object-cover">
+                </div><!-- Screenshot 4 -->
+                <div
+                    class="flex-none w-64 md:w-80 rounded-xl shadow-2xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/screen4460x0w.webp"
+                        onerror="this.src='https://placehold.co/392x696/E0E0E0/333333?text=App+Screenshot'" alt="应用截图4"
+                        class="rounded-xl object-cover">
+                </div><!-- Screenshot 5 -->
+                <div
+                    class="flex-none w-64 md:w-80 rounded-xl shadow-2xl transform transition-transform duration-300 hover:scale-105">
+                    <img src="assets/screen5460x0w.webp"
+                        onerror="this.src='https://placehold.co/392x696/E0E0E0/333333?text=App+Screenshot'" alt="应用截图5"
+                        class="rounded-xl object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部下载CTA -->
+    <footer class="py-16 text-center">
+        <div class="container px-6">
+            <h3 class="text-2xl md:text-3xl font-bold mb-4 text-white fade-in">
+                立即下载蜘蛛体育，开启你的掌上体育之旅！
+            </h3>
+            <a href="https://apps.apple.com/cn/app/%E8%9C%98%E8%9B%9B%E4%BD%93%E8%82%B2-%E8%B6%B3%E7%90%83%E7%AF%AE%E7%90%83%E6%AF%94%E5%88%86%E7%9B%B4%E6%92%AD/id6478542944"
+                class="inline-block mt-4 px-10 py-5 text-xl font-bold rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                立即下载
+            </a>
+        </div>
+    </footer>
+
+    <!-- 简单的动画控制脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // 监听所有带有 'fade-in' 类的元素
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // 标题和口号的初始动画
+            const title = document.getElementById('app-title');
+            const slogan = document.getElementById('app-slogan');
+            if (title) {
+                title.style.opacity = '0';
+                title.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    title.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+                    title.style.opacity = '1';
+                    title.style.transform = 'translateY(0)';
+                }, 100);
+            }
+            if (slogan) {
+                slogan.style.opacity = '0';
+                slogan.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    slogan.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+                    slogan.style.opacity = '1';
+                    slogan.style.transform = 'translateY(0)';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+
+</html>
